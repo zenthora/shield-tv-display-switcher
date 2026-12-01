@@ -39,17 +39,20 @@ jobs:
       - name: Ensure Android SDK platform & build-tools
         run: |
           SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Android/Sdk}}"
-          if [ ! -d "$SDK_ROOT/platforms" ] || [ -z "$(find "$SDK_ROOT/platforms" -maxdepth 2 -name android.jar 2>/dev/null)" ]; then
+          HAS_PLATFORM="$(find "$SDK_ROOT/platforms" -maxdepth 2 -name android.jar 2>/dev/null | head -n 1 || true)"
+          HAS_BUILD_TOOLS="$(find "$SDK_ROOT/build-tools" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | head -n 1 || true)"
+          if [ -z "$HAS_PLATFORM" ] || [ -z "$HAS_BUILD_TOOLS" ]; then
             yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "platforms;android-30" "build-tools;34.0.0"
           fi
 
       - name: Decode release keystore if configured
-        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
-          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > /tmp/release.keystore
-          echo "KEYSTORE=/tmp/release.keystore" >> "$GITHUB_ENV"
+          if [ -n "${KEYSTORE_BASE64:-}" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | base64 --decode > /tmp/release.keystore
+            echo "KEYSTORE=/tmp/release.keystore" >> "$GITHUB_ENV"
+          fi
 
       - name: Build ShieldDisplayHelper APK
         env:
