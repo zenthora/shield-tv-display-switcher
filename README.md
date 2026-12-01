@@ -6,6 +6,8 @@ Because the NVIDIA Shield TV uses an HDMI 2.0b port, it cannot output 4K @ 120Hz
 
 **Shield Display Helper** (`com.shield.displayhelper`) solves this by attaching an invisible `1x1` non-focusable `TYPE_APPLICATION_OVERLAY` window with `WindowManager.LayoutParams.preferredDisplayModeId` on demand, letting you keep your Shield at **4K60** by default and switch to **1440p120 / 1080p120** (or any display mode exposed by your TV) via **ADB**, **Home Assistant**, **remote button mappers (`tvQuickActions Pro` / Button Mapper)**, **launcher icon tap**, or **Tasker**.
 
+> **Tested On**: **NVIDIA Shield TV Pro (`mdarcy`)** running **SHIELD Experience `9.2.4` (`33.2.0.400`)** — Android 11 (SDK 30), build `RQ1A.210105.003.7825230_4387.0822`, security patch `2026-01-05`.
+
 ---
 
 ## Prerequisites & Limitations
